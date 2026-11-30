@@ -1,6 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function HomeScreen() {
+  const [cantidad, setCantidad] = useState(0);
+
+  const restar = () => setCantidad(cantidad - 1);
+  const sumar = () => setCantidad(cantidad + 1);
+
   return (
     <View style={styles.container}>
       <Text style={styles.titulo}>Mi App de Pedidos</Text>
@@ -8,6 +14,18 @@ export default function HomeScreen() {
       <View style={styles.card}>
         <Text style={styles.nombreProducto}>Hamburguesa Clásica</Text>
         <Text style={styles.precio}>$ 18000 COP</Text>
+
+        <View style={styles.controles}>
+          <TouchableOpacity style={styles.boton} onPress={restar}>
+            <Text style={styles.textoBoton}>-</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.cantidadTexto}>{cantidad}</Text>
+
+          <TouchableOpacity style={styles.boton} onPress={sumar}>
+            <Text style={styles.textoBoton}>+</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </View>
   );
@@ -19,4 +37,8 @@ const styles = StyleSheet.create({
   card: { backgroundColor: '#fff', padding: 20, borderRadius: 10, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.1, elevation: 3 },
   nombreProducto: { fontSize: 18, fontWeight: '600', marginBottom: 5 },
   precio: { fontSize: 16, color: '#666', marginBottom: 15 },
+  controles: { flexDirection: 'row', alignItems: 'center', gap: 15 },
+  boton: { backgroundColor: '#2e7d32', paddingHorizontal: 15, paddingVertical: 8, borderRadius: 5 },
+  textoBoton: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
+  cantidadTexto: { fontSize: 18, fontWeight: 'bold', marginHorizontal: 10 },
 });
