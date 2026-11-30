@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import { TarjetaProducto } from '@/components/tarjeta-producto';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { formatearCOP } from '@/utils/formato';
 
 // Precio como número (no string) para que el cálculo del total sea correcto
 const PRECIO_HAMBURGUESA = 18000;
@@ -32,7 +33,7 @@ export default function HomeScreen() {
       <ThemedView style={styles.resumenCard}>
         <ThemedText type="defaultSemiBold">Resumen del Pedido</ThemedText>
         <ThemedText>Cantidad total: {cantidad}</ThemedText>
-        <ThemedText>Total a pagar: $ {cantidad * PRECIO_HAMBURGUESA} COP</ThemedText>
+        <ThemedText>Total a pagar: {formatearCOP(cantidad * PRECIO_HAMBURGUESA)}</ThemedText>
       </ThemedView>
     </ThemedView>
   );

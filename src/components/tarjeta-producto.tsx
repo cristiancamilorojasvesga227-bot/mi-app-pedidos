@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 import { BotonCantidad } from '@/components/boton-cantidad';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { formatearCOP } from '@/utils/formato';
 
 type TarjetaProductoProps = {
   nombre: string;
@@ -17,7 +18,7 @@ export function TarjetaProducto({ nombre, precio, cantidad, onSumar, onRestar }:
   return (
     <ThemedView style={styles.card}>
       <ThemedText type="defaultSemiBold">{nombre}</ThemedText>
-      <ThemedText style={styles.precio}>$ {precio} COP</ThemedText>
+      <ThemedText style={styles.precio}>{formatearCOP(precio)}</ThemedText>
 
       <ThemedView style={styles.controles}>
         <BotonCantidad simbolo="-" onPress={onRestar} deshabilitado={cantidad === 0} />
