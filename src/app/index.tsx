@@ -4,8 +4,9 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 export default function HomeScreen() {
   const [cantidad, setCantidad] = useState(0);
 
-  const restar = () => setCantidad(cantidad - 1);
-  const sumar = () => setCantidad(cantidad + 1);
+  // La cantidad nunca baja de 0
+  const restar = () => setCantidad((actual) => Math.max(0, actual - 1));
+  const sumar = () => setCantidad((actual) => actual + 1);
 
   return (
     <View style={styles.container}>
