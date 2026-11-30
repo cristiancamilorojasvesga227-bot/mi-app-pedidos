@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity } from 'react-native';
+
+import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
 
 export default function HomeScreen() {
   const [cantidad, setCantidad] = useState(0);
@@ -9,37 +12,38 @@ export default function HomeScreen() {
   const sumar = () => setCantidad((actual) => actual + 1);
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>Mi App de Pedidos</Text>
+    <ThemedView style={styles.container}>
+      <ThemedText type="subtitle" style={styles.titulo}>
+        Mi App de Pedidos
+      </ThemedText>
 
-      <View style={styles.card}>
-        <Text style={styles.nombreProducto}>Hamburguesa Clásica</Text>
-        <Text style={styles.precio}>$ 18000 COP</Text>
+      <ThemedView style={styles.card}>
+        <ThemedText type="defaultSemiBold">Hamburguesa Clásica</ThemedText>
+        <ThemedText style={styles.precio}>$ 18000 COP</ThemedText>
 
-        <View style={styles.controles}>
+        <ThemedView style={styles.controles}>
           <TouchableOpacity style={styles.boton} onPress={restar}>
-            <Text style={styles.textoBoton}>-</Text>
+            <ThemedText style={styles.textoBoton}>-</ThemedText>
           </TouchableOpacity>
 
-          <Text style={styles.cantidadTexto}>{cantidad}</Text>
+          <ThemedText style={styles.cantidadTexto}>{cantidad}</ThemedText>
 
           <TouchableOpacity style={styles.boton} onPress={sumar}>
-            <Text style={styles.textoBoton}>+</Text>
+            <ThemedText style={styles.textoBoton}>+</ThemedText>
           </TouchableOpacity>
-        </View>
-      </View>
-    </View>
+        </ThemedView>
+      </ThemedView>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f5f5f5', alignItems: 'center', justifyContent: 'center', padding: 20 },
-  titulo: { fontSize: 24, fontWeight: 'bold', marginBottom: 20, color: '#333' },
-  card: { backgroundColor: '#fff', padding: 20, borderRadius: 10, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.1, elevation: 3 },
-  nombreProducto: { fontSize: 18, fontWeight: '600', marginBottom: 5 },
-  precio: { fontSize: 16, color: '#666', marginBottom: 15 },
-  controles: { flexDirection: 'row', alignItems: 'center', gap: 15 },
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
+  titulo: { marginBottom: 20, textAlign: 'center' },
+  card: { padding: 20, borderRadius: 10, width: '100%', alignItems: 'center', borderWidth: 1, borderColor: '#ccc' },
+  precio: { fontSize: 16, opacity: 0.7, marginVertical: 10 },
+  controles: { flexDirection: 'row', alignItems: 'center', gap: 15, backgroundColor: 'transparent' },
   boton: { backgroundColor: '#2e7d32', paddingHorizontal: 15, paddingVertical: 8, borderRadius: 5 },
   textoBoton: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
-  cantidadTexto: { fontSize: 18, fontWeight: 'bold', marginHorizontal: 10 },
+  cantidadTexto: { fontSize: 18, marginHorizontal: 10 },
 });
